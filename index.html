@@ -1,0 +1,583 @@
+```html
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Nutrition Healthcare</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f8fb;
+    color:#333;
+}
+
+header{
+    background:linear-gradient(135deg,#1e88e5,#42a5f5);
+    color:white;
+    text-align:center;
+    padding:90px 20px;
+}
+
+header h1{
+    font-size:52px;
+    margin-bottom:20px;
+}
+
+header p{
+    font-size:20px;
+    max-width:800px;
+    margin:auto;
+    line-height:1.7;
+}
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+    padding:70px 0;
+}
+
+.section-title{
+    text-align:center;
+    color:#1565c0;
+    margin-bottom:50px;
+    font-size:38px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:white;
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card h3{
+    margin-bottom:20px;
+    color:#1e88e5;
+}
+
+.card ul{
+    margin-left:20px;
+    line-height:2;
+}
+
+.ai-box{
+    background:white;
+    padding:40px;
+    border-radius:25px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.1);
+}
+
+.form-group{
+    margin-bottom:20px;
+}
+
+label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:bold;
+}
+
+input, select{
+    width:100%;
+    padding:14px;
+    border-radius:10px;
+    border:1px solid #ccc;
+    font-size:16px;
+}
+
+button{
+    background:#1e88e5;
+    color:white;
+    border:none;
+    padding:15px 25px;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:16px;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#1565c0;
+}
+
+.result{
+    margin-top:30px;
+    background:#e3f2fd;
+    padding:25px;
+    border-radius:15px;
+    display:none;
+}
+
+.pricing{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.price-box{
+    background:white;
+    border-radius:25px;
+    padding:40px 30px;
+    text-align:center;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.price-box:hover{
+    transform:translateY(-10px);
+}
+
+.price-box h2{
+    color:#1e88e5;
+    margin-bottom:20px;
+}
+
+.price{
+    font-size:42px;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+.price-box ul{
+    list-style:none;
+    line-height:2;
+    margin-bottom:30px;
+}
+
+.dashboard{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.dashboard-box{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 4px 10px rgba(0,0,0,0.08);
+}
+
+.dashboard-box h3{
+    color:#1e88e5;
+    margin-bottom:15px;
+}
+
+.feedback{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+}
+
+.feedback-card{
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.08);
+}
+
+.feedback-card h3{
+    margin-bottom:15px;
+}
+
+footer{
+    background:#1565c0;
+    color:white;
+    text-align:center;
+    padding:50px 20px;
+    margin-top:70px;
+}
+
+footer p{
+    margin-top:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <h1>AI Nutrition Healthcare</h1>
+
+    <p>
+        Hệ thống AI hỗ trợ xây dựng chế độ dinh dưỡng cá nhân hóa
+        dành cho người mắc bệnh nền kết hợp cùng chuyên gia dinh dưỡng.
+    </p>
+
+</header>
+
+<section class="container">
+
+    <h2 class="section-title">Giải Pháp AI</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>🤖 AI Phân Tích</h3>
+
+            <ul>
+                <li>Phân tích bệnh lý</li>
+                <li>Theo dõi sức khỏe</li>
+                <li>Đề xuất thực đơn</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h3>🥗 Thực Đơn Cá Nhân Hóa</h3>
+
+            <ul>
+                <li>Phù hợp từng bệnh lý</li>
+                <li>Dễ áp dụng hằng ngày</li>
+                <li>Cân bằng dinh dưỡng</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h3>📊 Theo Dõi Sức Khỏe</h3>
+
+            <ul>
+                <li>Nhắc lịch ăn uống</li>
+                <li>Nhắc uống thuốc</li>
+                <li>Dashboard sức khỏe</li>
+            </ul>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="container">
+
+    <h2 class="section-title">Trải Nghiệm AI</h2>
+
+    <div class="ai-box">
+
+        <div class="form-group">
+            <label>Họ và tên</label>
+            <input type="text" id="name">
+        </div>
+
+        <div class="form-group">
+            <label>Tuổi</label>
+            <input type="number" id="age">
+        </div>
+
+        <div class="form-group">
+            <label>Bệnh lý</label>
+
+            <select id="disease">
+                <option>Tiểu đường</option>
+                <option>Tim mạch</option>
+                <option>Gan</option>
+                <option>Thận</option>
+                <option>Huyết áp cao</option>
+            </select>
+        </div>
+
+        <button onclick="generateDiet()">
+            AI Đề Xuất Thực Đơn
+        </button>
+
+        <div class="result" id="result">
+
+            <h3>Kết quả AI phân tích</h3>
+
+            <p id="dietText"></p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="container">
+
+    <h2 class="section-title">Gói Dịch Vụ</h2>
+
+    <div class="pricing">
+
+        <div class="price-box">
+
+            <h2>BASIC</h2>
+
+            <div class="price">199K</div>
+
+            <ul>
+                <li>AI tư vấn thực đơn</li>
+                <li>Nhắc lịch ăn uống</li>
+                <li>Theo dõi cơ bản</li>
+            </ul>
+
+            <button>Đăng Ký</button>
+
+        </div>
+
+        <div class="price-box">
+
+            <h2>PREMIUM</h2>
+
+            <div class="price">399K</div>
+
+            <ul>
+                <li>AI phân tích chuyên sâu</li>
+                <li>Dashboard sức khỏe</li>
+                <li>Chuyên gia hỗ trợ</li>
+            </ul>
+
+            <button>Đăng Ký</button>
+
+        </div>
+
+        <div class="price-box">
+
+            <h2>VIP</h2>
+
+            <div class="price">699K</div>
+
+            <ul>
+                <li>Tư vấn 1:1</li>
+                <li>Video call chuyên gia</li>
+                <li>Chăm sóc cá nhân hóa</li>
+            </ul>
+
+            <button>Đăng Ký</button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="container">
+
+    <h2 class="section-title">Dashboard Sức Khỏe</h2>
+
+    <div class="dashboard">
+
+        <div class="dashboard-box">
+            <h3>💧 Nước</h3>
+            <p>1.5L / 2L</p>
+        </div>
+
+        <div class="dashboard-box">
+            <h3>🔥 Calories</h3>
+            <p>1500 kcal</p>
+        </div>
+
+        <div class="dashboard-box">
+            <h3>❤️ Đường huyết</h3>
+            <p>Ổn định</p>
+        </div>
+
+        <div class="dashboard-box">
+            <h3>⚖️ Cân nặng</h3>
+            <p>65kg</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="container">
+
+    <h2 class="section-title">Khách Hàng Nói Gì?</h2>
+
+    <div class="feedback">
+
+        <div class="feedback-card">
+            <h3>⭐⭐⭐⭐⭐</h3>
+
+            <p>
+                “Sau 2 tháng sử dụng tôi kiểm soát đường huyết tốt hơn.”
+            </p>
+        </div>
+
+        <div class="feedback-card">
+            <h3>⭐⭐⭐⭐⭐</h3>
+
+            <p>
+                “AI tư vấn rất tiện và dễ sử dụng cho người lớn tuổi.”
+            </p>
+        </div>
+
+        <div class="feedback-card">
+            <h3>⭐⭐⭐⭐⭐</h3>
+
+            <p>
+                “Thực đơn phù hợp và tiết kiệm thời gian.”
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+
+    <h2>AI Nutrition Healthcare</h2>
+
+    <p>Email: support@ainutrition.com</p>
+    <p>Hotline: 0123 456 789</p>
+    <p>Facebook: AI Nutrition Healthcare</p>
+
+</footer>
+
+<script>
+
+function generateDiet(){
+
+    const disease = document.getElementById("disease").value;
+
+    const result = document.getElementById("result");
+
+    const dietText = document.getElementById("dietText");
+
+    let recommendation = "";
+
+    if(disease === "Tiểu đường"){
+
+        recommendation = `
+        <b>AI đề xuất cho người tiểu đường:</b>
+
+        <ul>
+            <li>Yến mạch</li>
+            <li>Cá hồi áp chảo</li>
+            <li>Salad rau xanh</li>
+            <li>Ức gà luộc</li>
+            <li>Gạo lứt</li>
+        </ul>
+
+        <b>Hạn chế:</b>
+
+        <ul>
+            <li>Nước ngọt</li>
+            <li>Bánh kẹo nhiều đường</li>
+            <li>Đồ ăn nhanh</li>
+        </ul>
+        `;
+    }
+
+    else if(disease === "Tim mạch"){
+
+        recommendation = `
+        <b>AI đề xuất cho người tim mạch:</b>
+
+        <ul>
+            <li>Cá hấp</li>
+            <li>Rau củ luộc</li>
+            <li>Súp bí đỏ</li>
+            <li>Yogurt ít béo</li>
+            <li>Ngũ cốc nguyên hạt</li>
+        </ul>
+
+        <b>Hạn chế:</b>
+
+        <ul>
+            <li>Đồ chiên rán</li>
+            <li>Thức ăn nhiều dầu mỡ</li>
+            <li>Thực phẩm nhiều muối</li>
+        </ul>
+        `;
+    }
+
+    else if(disease === "Gan"){
+
+        recommendation = `
+        <b>AI đề xuất cho người bệnh gan:</b>
+
+        <ul>
+            <li>Canh rau củ</li>
+            <li>Trái cây tươi</li>
+            <li>Cháo yến mạch</li>
+            <li>Rau xanh</li>
+        </ul>
+
+        <b>Hạn chế:</b>
+
+        <ul>
+            <li>Rượu bia</li>
+            <li>Đồ ăn nhiều dầu mỡ</li>
+            <li>Đồ cay nóng</li>
+        </ul>
+        `;
+    }
+
+    else if(disease === "Thận"){
+
+        recommendation = `
+        <b>AI đề xuất cho người bệnh thận:</b>
+
+        <ul>
+            <li>Cháo trắng</li>
+            <li>Táo</li>
+            <li>Rau luộc</li>
+            <li>Bún ít muối</li>
+        </ul>
+
+        <b>Hạn chế:</b>
+
+        <ul>
+            <li>Đồ ăn nhiều muối</li>
+            <li>Đồ đóng hộp</li>
+            <li>Hải sản nhiều đạm</li>
+        </ul>
+        `;
+    }
+
+    else{
+
+        recommendation = `
+        <b>AI đề xuất cho người huyết áp cao:</b>
+
+        <ul>
+            <li>Salad rau củ</li>
+            <li>Cá hấp</li>
+            <li>Sinh tố trái cây</li>
+            <li>Ức gà luộc</li>
+        </ul>
+
+        <b>Hạn chế:</b>
+
+        <ul>
+            <li>Đồ ăn nhiều muối</li>
+            <li>Nước ngọt có gas</li>
+            <li>Thức ăn nhanh</li>
+        </ul>
+        `;
+    }
+
+    dietText.innerHTML = recommendation;
+
+    result.style.display = "block";
+}
+
+</script>
+
+</body>
+</html>
+```
